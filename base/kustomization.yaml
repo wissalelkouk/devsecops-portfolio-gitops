@@ -7,3 +7,4 @@ resources:
   - configmap.yaml
   - ingress.yaml
   - db-migration-job.yaml
+  - networkpolicy-allow-monitoring-to-api.yaml
