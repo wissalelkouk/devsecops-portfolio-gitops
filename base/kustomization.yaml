@@ -8,3 +8,4 @@ resources:
   - ingress.yaml
   - db-migration-job.yaml
   - networkpolicy-allow-monitoring-to-api.yaml
+  - networkpolicy-allow-egress-to-tempo.yaml
