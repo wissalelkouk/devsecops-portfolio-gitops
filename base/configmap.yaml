@@ -8,3 +8,4 @@ data:
   CORS_ORIGIN: "https://portfolio.local"
   RATE_LIMIT_MAX: "100"
   API_URL: "http://api:4000"
+  OTEL_EXPORTER_OTLP_ENDPOINT: "http://tempo.monitoring.svc.cluster.local:4318"
