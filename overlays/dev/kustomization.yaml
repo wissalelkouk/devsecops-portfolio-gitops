@@ -5,9 +5,9 @@ resources:
   - ../../base
 images:
   - name: 172.19.145.50:30500/portfolio/api
-    digest: sha256:396aa231d04c1035acb0dcfbae23f356565b7165f8821e655efc07c58ba3524d
+    digest: sha256:ba9acd904eb7620c278c8b3bed0ae7661ec4679bce2054c5ab152937840981ea
   - name: 172.19.145.50:30500/portfolio/frontend
-    digest: sha256:09f5ce5192a44cd233256cc13d7631685d9baef626c39b95a98f12434b4dee75
+    digest: sha256:d1f961dc6c6060b2366e999e5eafb1bb7f21b91d4ede398f0457964dd9a43176
 replicas:
   - name: frontend
     count: 1
