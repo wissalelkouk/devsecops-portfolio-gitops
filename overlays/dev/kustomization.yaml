@@ -9,9 +9,9 @@ resources:
   - flags.yaml
 images:
   - name: 172.19.145.50:30500/portfolio/api
-    digest: sha256:e38ea1c2ea5a0bd6f6b77d2cf50a473e201bc1429568e110f5dfefa631266777
+    digest: sha256:280a5952b1ae9df1cd491a2fb42cdbf200aad114000a16537584c712ccce3eaa
   - name: 172.19.145.50:30500/portfolio/frontend
-    digest: sha256:94e3eca0d149ce94ea839b3285841ca23ad8817d4236e3e35b9c981d89955373
+    digest: sha256:47abeb5a2505c20f6d7701ec8b3cb2a765ed5439cd619718035876a99e9f807c
 replicas:
   - name: frontend
     count: 1
