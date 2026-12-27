@@ -8,9 +8,9 @@ resources:
   - api-analysis.yaml
 images:
   - name: 172.19.145.50:30500/portfolio/api
-    digest: sha256:30376af883792e78bb5ea8fc93abb8d89d3bf2bd5f9b8dfbb2f830037aed312f
+    digest: sha256:e38ea1c2ea5a0bd6f6b77d2cf50a473e201bc1429568e110f5dfefa631266777
   - name: 172.19.145.50:30500/portfolio/frontend
-    digest: sha256:36458889bb5e23d77a6a68b72dcd4d5b3b34c410c413a53717e850736db14fb1
+    digest: sha256:94e3eca0d149ce94ea839b3285841ca23ad8817d4236e3e35b9c981d89955373
 replicas:
   - name: frontend
     count: 1
