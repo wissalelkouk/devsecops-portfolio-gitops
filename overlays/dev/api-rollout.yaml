@@ -12,8 +12,17 @@ spec:
     kind: Deployment
     name: api
   strategy:
-    blueGreen:
-      activeService: api
-      previewService: api-preview
-      autoPromotionEnabled: false
-      scaleDownDelaySeconds: 60
+    canary:
+      stableService: api-stable
+      canaryService: api-canary
+      trafficRouting:
+        traefik:
+          weightedTraefikServiceName: api-weighted
+      steps:
+        - setWeight: 10
+        - pause: {duration: 3m}
+        - setWeight: 25
+        - pause: {duration: 3m}
+        - setWeight: 50
+        - pause: {duration: 3m}
+        - setWeight: 100

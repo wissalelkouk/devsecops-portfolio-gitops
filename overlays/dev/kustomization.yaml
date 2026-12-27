@@ -4,7 +4,7 @@ namespace: portfolio
 resources:
   - ../../base
   - api-rollout.yaml
-  - api-preview-service.yaml
+  - api-canary.yaml
 images:
   - name: 172.19.145.50:30500/portfolio/api
     digest: sha256:30376af883792e78bb5ea8fc93abb8d89d3bf2bd5f9b8dfbb2f830037aed312f

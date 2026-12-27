@@ -31,3 +31,10 @@ spec:
         automated:
           prune: true
           selfHeal: true
+        syncOptions:
+          - RespectIgnoreDifferences=true
+      ignoreDifferences:
+        - group: traefik.io
+          kind: TraefikService
+          jsonPointers:
+            - /spec/weighted/services
