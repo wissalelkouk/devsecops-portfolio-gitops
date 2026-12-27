@@ -31,10 +31,3 @@ patches:
       - op: add
         path: /spec/template/metadata/annotations/demo-version
         value: "v3"
-  - target:
-      kind: Deployment
-      name: api
-    patch: |-
-      - op: add
-        path: /spec/template/spec/containers/0/env/-
-        value: {name: ERROR_RATE, value: "0.5"}
