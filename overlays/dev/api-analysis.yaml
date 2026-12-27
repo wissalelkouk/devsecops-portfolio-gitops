@@ -9,8 +9,10 @@ spec:
       initialDelay: 150s
       interval: 30s
       failureLimit: 1
-      # sans trafic mesurable, le déploiement est accepté
-      successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.05
+      # sans trafic : non concluant, jamais validé
+      inconclusiveLimit: 3
+      failureCondition: len(result) > 0 && !isNaN(result[0]) && result[0] >= 0.05
+      successCondition: len(result) > 0 && !isNaN(result[0]) && result[0] < 0.05
       provider:
         prometheus:
           address: http://prometheus-server.monitoring.svc:80
