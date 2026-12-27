@@ -1,0 +1,19 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Rollout
+metadata:
+  name: api
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: api
+  workloadRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: api
+  strategy:
+    blueGreen:
+      activeService: api
+      previewService: api-preview
+      autoPromotionEnabled: false
+      scaleDownDelaySeconds: 60
