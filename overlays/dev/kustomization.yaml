@@ -14,7 +14,7 @@ replicas:
   - name: frontend
     count: 1
   - name: api
-    count: 2
+    count: 0
 patches:
   - target:
       kind: ConfigMap
