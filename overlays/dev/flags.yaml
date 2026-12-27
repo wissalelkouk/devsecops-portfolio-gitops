@@ -4,4 +4,4 @@ metadata:
   name: api-flags
 data:
   flags.json: |
-    {"flags":{"new-projects-view":{"state":"ENABLED","variants":{"on":true,"off":false},"defaultVariant":"off"}}}
+    {"flags":{"new-projects-view":{"state":"ENABLED","variants":{"on":true,"off":false},"defaultVariant":"on"}}}
