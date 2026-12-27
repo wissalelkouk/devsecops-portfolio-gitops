@@ -1,0 +1,20 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AnalysisTemplate
+metadata:
+  name: api-error-rate
+spec:
+  args: [{name: hash}]
+  metrics:
+    - name: taux-5xx
+      initialDelay: 150s
+      interval: 30s
+      failureLimit: 1
+      # sans trafic mesurable, le déploiement est accepté
+      successCondition: len(result) == 0 || isNaN(result[0]) || result[0] < 0.05
+      provider:
+        prometheus:
+          address: http://prometheus-server.monitoring.svc:80
+          query: |
+            (sum(rate(http_requests_total{namespace="portfolio",rollouts_pod_template_hash="{{args.hash}}",status=~"5.."}[3m])) or vector(0))
+            /
+            sum(rate(http_requests_total{namespace="portfolio",rollouts_pod_template_hash="{{args.hash}}",route!="/api/health"}[3m]))
