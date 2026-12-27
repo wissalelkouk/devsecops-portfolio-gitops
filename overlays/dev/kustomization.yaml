@@ -23,3 +23,10 @@ patches:
       - op: replace
         path: /data/API_URL
         value: "http://api.portfolio.svc.cluster.local:4000"
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: add
+        path: /spec/template/metadata/annotations/demo-version
+        value: "v2"
