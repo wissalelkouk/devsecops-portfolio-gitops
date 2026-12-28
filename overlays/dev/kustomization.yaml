@@ -7,6 +7,7 @@ resources:
   - api-canary.yaml
   - api-analysis.yaml
   - flags.yaml
+  - netpol-keycloak.yaml
 images:
   - name: 172.19.145.50:30500/portfolio/api
     digest: sha256:280a5952b1ae9df1cd491a2fb42cdbf200aad114000a16537584c712ccce3eaa
@@ -45,3 +46,13 @@ patches:
       - op: add
         path: /spec/template/spec/volumes
         value: [{name: flags, configMap: {name: api-flags}}]
+  - target:
+      kind: Deployment
+      name: api
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: OIDC_ISSUER, value: "http://localhost:8180/realms/portfolio"}
+      - op: add
+        path: /spec/template/spec/containers/0/env/-
+        value: {name: OIDC_JWKS_URI, value: "http://keycloak.keycloak.svc.cluster.local:8080/realms/portfolio/protocol/openid-connect/certs"}
