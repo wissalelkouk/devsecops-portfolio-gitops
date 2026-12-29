@@ -19,9 +19,11 @@ replicas:
   - name: api
     count: 0
 patches:
-  - patch: |-
+  - target: {kind: Deployment, name: api}
+    patch: |-
       {"apiVersion": "apps/v1", "kind": "Deployment", "metadata": {"name": "api"}, "spec": {"template": {"spec": {"containers": [{"name": "api", "resources": {"requests": {"cpu": "30m", "memory": "144Mi"}, "limits": {"cpu": "500m", "memory": "320Mi"}}}]}}}}
-  - patch: |-
+  - target: {kind: Deployment, name: frontend}
+    patch: |-
       {"apiVersion": "apps/v1", "kind": "Deployment", "metadata": {"name": "frontend"}, "spec": {"template": {"spec": {"containers": [{"name": "frontend", "resources": {"requests": {"cpu": "20m", "memory": "192Mi"}, "limits": {"cpu": "500m", "memory": "384Mi"}}}]}}}}
   - target:
       kind: ConfigMap
