@@ -4,6 +4,8 @@ metadata:
   name: api
 spec:
   replicas: 1
+  rollbackWindow:
+    revisions: 3
   selector:
     matchLabels:
       app: api
